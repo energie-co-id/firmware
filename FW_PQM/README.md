@@ -14,3 +14,16 @@ dan file checksum bersama, lalu tambahkan satu baris ke tabel ini.
 
 Payload perintah OTA adalah `<versi> <sha256>` ke topic
 `smart-trafo/TF<SN>/ota/command` dengan QoS 0 dan retain false.
+Contoh untuk rilis `01.00.18`:
+
+```text
+01.00.18 23df47972362dd82d4ccdf577514cfc5093c46fb4499eb09f743431768450b2b
+```
+
+Untuk mengecek versi yang sedang terpasang, publish JSON
+`{"cmd":"cek_versi"}` ke topic command yang sama. Perangkat dengan firmware
+`01.00.18` atau lebih baru membalas di `smart-trafo/TF<SN>/ota/status`:
+
+```json
+{"version":"01.00.18","state":"versi_saat_ini"}
+```
