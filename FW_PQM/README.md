@@ -5,6 +5,7 @@ BIN untuk OTA MQTT disimpan di folder `FW_PQM` pada repository publik
 
 | Versi | Tanggal rilis | File | SHA-256 |
 |---|---|---|---|
+| 01.00.20 | 2026-12-15 | `FW_PQM_v01.00.20.bin` | `e9ca79e95a3f55e26e3c8380d176bb4553f945187b164fe838118ef7cc5a4ed9` |
 | 01.00.19 | 2026-12-15 | `FW_PQM_v01.00.19.bin` | `01735b0ca53a47c931d792211be72301a4773984f833dbcbe5a92f6c7bb861db` |
 | 01.00.18 | 2026-12-15 | `FW_PQM_v01.00.18.bin` | `23df47972362dd82d4ccdf577514cfc5093c46fb4499eb09f743431768450b2b` |
 | 01.00.17 | 2026-12-15 | `FW_PQM_v01.00.17.bin` | `c1ef5b4eedbea392063efa758f2dce55fe374e8f7b8a59b7406a6903ffa5e76b` |
@@ -15,17 +16,17 @@ dan file checksum bersama, lalu tambahkan satu baris ke tabel ini.
 
 Payload perintah OTA adalah `<versi> <sha256>` ke topic
 `smart-trafo/TF<SN>/ota/command` dengan QoS 0 dan retain false.
-Contoh untuk rilis `01.00.19`:
+Contoh untuk rilis `01.00.20`:
 
 ```text
-01.00.19 01735b0ca53a47c931d792211be72301a4773984f833dbcbe5a92f6c7bb861db
+01.00.20 e9ca79e95a3f55e26e3c8380d176bb4553f945187b164fe838118ef7cc5a4ed9
 ```
 
 Untuk mengecek versi yang sedang terpasang, publish JSON
 `{"cmd":"cek_versi"}` ke topic command yang sama. Perangkat dengan firmware
 `01.00.18` atau lebih baru membalas di `smart-trafo/TF<SN>/ota/status`.
-Contoh jawaban setelah update ke `01.00.19`:
+Contoh jawaban setelah update ke `01.00.20`:
 
 ```json
-{"version":"01.00.19","state":"versi_saat_ini"}
+{"version":"01.00.20","state":"versi_saat_ini"}
 ```
