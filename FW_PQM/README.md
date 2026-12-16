@@ -5,6 +5,7 @@ BIN untuk OTA MQTT disimpan di folder `FW_PQM` pada repository publik
 
 | Versi | Tanggal rilis | File | SHA-256 |
 |---|---|---|---|
+| 01.00.32 | 2026-12-16 | `FW_PQM_v01.00.32.bin` | `cfdfb9f48c9752e499f8c482d19092adb7a1a9862c758c32d0534e5f44cc9797` |
 | 01.00.23 | 2026-12-16 | `FW_PQM_v01.00.23.bin` | `979eaa9d4b8bd54ef6c78eee448b1f9819e5a6feed6a07a8ec98868cd56448e5` |
 | 01.00.22 | 2026-12-16 | `FW_PQM_v01.00.22.bin` | `1b9d26ff16fa86c167a100bece4c98569dbd38741d5a3c9593d2966f5b699beb` |
 | 01.00.21 | 2026-12-15 | `FW_PQM_v01.00.21.bin` | `03bd5a37a136988d322a248f0352e167b0e3e7c341633605c4b6cc0d7cc0f3e5` |
@@ -19,10 +20,10 @@ dan file checksum bersama, lalu tambahkan satu baris ke tabel ini.
 
 Payload perintah OTA adalah `<versi> <sha256>` ke topic
 `smart-trafo/TF<SN>/ota/command` dengan QoS 0 dan retain false.
-Contoh untuk rilis `01.00.23`:
+Contoh untuk rilis `01.00.32`:
 
 ```text
-01.00.23 979eaa9d4b8bd54ef6c78eee448b1f9819e5a6feed6a07a8ec98868cd56448e5
+01.00.32 cfdfb9f48c9752e499f8c482d19092adb7a1a9862c758c32d0534e5f44cc9797
 ```
 
 Untuk mengecek versi yang sedang terpasang, publish JSON
@@ -33,3 +34,11 @@ Contoh jawaban setelah update ke `01.00.22`:
 ```json
 {"version":"01.00.22","state":"versi_saat_ini"}
 ```
+
+
+## FW_PQM v01.00.32
+
+BIN ini memakai konfigurasi flash 8 MB. Sinkronisasi waktu CSV/MQTT memakai
+NTP dan waktu browser dashboard jika jam perangkat belum valid. Format waktu
+UTC+07:00. BIN dan checksum dipublikasikan dari hasil build yang sama;
+pengujian perangkat fisik tetap diperlukan.
